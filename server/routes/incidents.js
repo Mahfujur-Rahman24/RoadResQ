@@ -22,10 +22,14 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
   const b = req.body;
   if (!b.location || !b.type || !b.contact) return res.status(400).json({ message: 'Location, accident type and reporter contact are required.' });
+  const contact = String(b.contact).replace(/\s+/g, '');
+  if (!/^(014|013|018|015|016|017|019)\d{8}$/.test(contact)) {
+    return res.status(400).json({ message: 'Contact number must be exactly 11 digits and start with 014, 013, 018, 015, 016, 017 or 019.' });
+  }
   const last = await Incident.findOne().sort({ incidentNumber: -1 }).select('incidentNumber');
   const dead = Number(b.dead) || 0;
   const severity = dead > 0 || b.fire || b.bleeding ? 'Critical' : Number(b.injured) > 3 ? 'High' : 'Medium';
-  const doc = await Incident.create({ incidentNumber: (last?.incidentNumber || 1023) + 1, location: b.location, type: b.type, injured: Number(b.injured) || 0, vehicles: Number(b.vehicles) || 1, fire: !!b.fire, blocked: !!b.blocked, bleeding: !!b.bleeding, dead, severity, status: 'Waiting', description: b.description || '', contact: b.contact, accidentTime: b.accidentTime || b.time || new Date(), lat: Number(b.lat) || undefined, lng: Number(b.lng) || undefined, responderType: b.fire ? 'fire' : 'ambulance', statusHistory: [{ status: 'Waiting', updatedBy: 'public reporter' }] });
+  const doc = await Incident.create({ incidentNumber: (last?.incidentNumber || 1023) + 1, location: b.location, type: b.type, injured: Number(b.injured) || 0, vehicles: Number(b.vehicles) || 1, fire: !!b.fire, blocked: !!b.blocked, bleeding: !!b.bleeding, dead, severity, status: 'Waiting', description: b.description || '', contact, accidentTime: b.accidentTime || b.time || new Date(), lat: Number(b.lat) || undefined, lng: Number(b.lng) || undefined, responderType: b.fire ? 'fire' : 'ambulance', statusHistory: [{ status: 'Waiting', updatedBy: 'public reporter' }] });
   res.status(201).json({ incident: toClient(doc), message: 'Accident report received.' });
 });
 router.patch('/:id/status', protect, allowRoles('responder', 'admin'), async (req, res) => {

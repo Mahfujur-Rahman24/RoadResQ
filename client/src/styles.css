@@ -52,3 +52,99 @@
 .register-switch a:hover{text-decoration:underline}
 .register-form .back-link{justify-content:center}
 @media(max-width:640px){.register-form{padding:19px}.register-page .login-art{padding-bottom:10px}}
+
+
+/* RoadResQ real Leaflet map integration */
+.map-visual { background: #e8f0ed; isolation: auto; }
+.map-visual > .roadresq-leaflet-map { height: 100%; min-height: inherit; }
+.roadresq-leaflet-map .leaflet-container { width: 100%; height: 100%; min-height: 180px; font-family: inherit; z-index: 1; }
+.map-visual .leaflet-container { border-radius: inherit; }
+.report-location-map { height: 310px; margin: 10px 0 7px; border: 1px solid #dce8ed; border-radius: 11px; overflow: hidden; }
+.report-location-map .roadresq-leaflet-map, .report-location-map .leaflet-container { height: 100%; }
+.location-map-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 15px; color: #173a5e; font-size: 12px; }
+.location-map-label small, .location-help, .location-coordinates { color: #6b8297; font-size: 10px; }
+.location-suggestions { position: relative; z-index: 20; display: grid; border: 1px solid #dce8ed; border-radius: 9px; background: #fff; box-shadow: 0 8px 24px #173a5e14; overflow: hidden; margin: 5px 0 10px; }
+.location-suggestions button { display: flex; align-items: center; gap: 9px; text-align: left; border: 0; border-bottom: 1px solid #edf2f6; padding: 10px 12px; background: #fff; color: #25445f; font-size: 11px; cursor: pointer; }
+.location-suggestions button:last-child { border-bottom: 0; }
+.location-suggestions button:hover { background: #f0f9fa; }
+.location-suggestions svg { flex: none; color: #079aa7; }
+.location-error { display: block; margin-top: 5px; color: #d93646; font-size: 10px; }
+.location-coordinates { display: block; margin-top: 5px; }
+@media(max-width:640px) { .report-location-map { height: 250px; } .location-map-label { align-items: flex-start; flex-direction: column; gap: 4px; } }
+
+
+/* RoadResQ upgraded footer */
+.roadresq-footer {
+  background: #102b46;
+  color: #d5e2ee;
+  padding: 48px max(24px, calc((100% - 1180px) / 2)) 0;
+  margin-top: 56px;
+}
+.footer-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.55fr .8fr 1.15fr 1.25fr;
+  gap: 38px;
+  padding-bottom: 38px;
+}
+.footer-brand-column .brand { color: #fff; }
+.footer-tagline { color: #fff; font-weight: 750; margin: 18px 0 8px; }
+.footer-description { color: #aebfd0; font-size: 13px; line-height: 1.8; max-width: 350px; margin: 0; }
+.footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-column h3 { color: #fff; font-size: 14px; margin: 5px 0 7px; }
+.footer-column a, .footer-column span { color: #b8c9d9; font-size: 13px; line-height: 1.6; }
+.footer-column a:hover, .footer-socials a:hover { color: #fff; }
+.footer-contact a, .footer-contact span { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.footer-contact small { color: #91a8bc; font-size: 12px; line-height: 1.7; }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.footer-socials a { display: inline-flex; align-items: center; gap: 8px; color: #dce8f2; font-size: 13px; }
+.footer-social-icon { width: 25px; height: 25px; border: 1px solid #49647d; border-radius: 50%; display: inline-grid; place-items: center; font-weight: 800; }
+.footer-bottom { max-width: 1180px; margin: 0 auto; min-height: 58px; border-top: 1px solid rgba(255,255,255,.13); display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #91a8bc; font-size: 11px; }
+.footer-bottom a { color: #dce8f2; font-weight: 650; }
+.field-hint { display: block; margin-top: 7px; color: #64748b; font-size: 11px; line-height: 1.5; }
+
+/* Hospital patient status progression */
+.patient-status-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid #dbe3ec;
+  transition: all .2s ease;
+}
+.status-stage-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+.patient-status-highlight.treatment {
+  background: #fff0ee;
+  border-color: #ffb8ae;
+  color: #c24135;
+  box-shadow: 0 0 0 3px rgba(239,68,68,.09);
+}
+.patient-status-highlight.treatment .status-stage-dot { background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.14); }
+.patient-status-highlight.updated {
+  background: #e9f9ef;
+  border-color: #9cdeb3;
+  color: #15803d;
+  box-shadow: 0 0 0 3px rgba(22,163,74,.10);
+}
+.patient-status-highlight.updated .status-stage-dot { background: #16a34a; }
+.patient-status-action { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; font-weight: 750; }
+.patient-status-action.next-action { background: #eaf2fb; color: #1d4f7c; border-color: #c9dced; }
+.patient-status-action.treatment-action { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.patient-status-action.updated-action { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+.patient-status-action:disabled { cursor: default; opacity: 1; }
+.incoming-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+@media (max-width: 560px) {
+  .roadresq-footer { padding: 36px 18px 0; }
+  .footer-main { grid-template-columns: 1fr; gap: 25px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; padding: 16px 0; }
+  .incoming-actions { align-items: flex-start; flex-direction: column; }
+}
